@@ -1,13 +1,5 @@
 #include <raylib.h>
-
-/* Ventana */
-#define ANCHO 800
-#define ALTO  600
-
-static void dibujarNivel()
-{
-
-}
+#include "niveles.h"     /* ANCHO, ALTO, MARCADOR y dibujarNivel() */
 
 int main(void)
 {
@@ -16,9 +8,16 @@ int main(void)
 
     while (!WindowShouldClose())
     {
+        BeginDrawing();
+        ClearBackground(BLACK);
 
+        dibujarNivel();
+
+        DrawText("Froggy Miner", 10, ALTO - MARCADOR + 15, 20, WHITE);
+
+        EndDrawing();    /* aquí raylib atiende a Windows: sin esto, "No responde" */
     }
-        
+
     CloseWindow();
     return 0;
 }
