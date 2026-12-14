@@ -93,9 +93,12 @@ bool esSolida(char c)
 
 Vector2 buscarInicio(char marca)
 {
-    for (int f = 0; f < FILAS; f++)
-        for (int c = 0; c < COLS; c++)
-            if (NIVEL_1[f][c] == marca)
+    for (int f = 0; f < FILAS; f++){
+        for (int c = 0; c < COLS; c++){
+            if (NIVEL_1[f][c] == marca) {
                 return (Vector2){ c * CASILLA, f * CASILLA };
+            }
+        }
+    }
     return (Vector2){ 0, 0 };   /* no encontrada */
 }
